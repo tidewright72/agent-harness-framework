@@ -1,0 +1,14 @@
+[
+  {"name": "new ID is proposed, not written (dry run)",
+   "cmd": ["python3", "scripts/tool_template.py", "--store", "checks/fixtures/store.csv", "--id", "C3", "--value", "50"],
+   "expect": {"action": "add", "applied": false}},
+  {"name": "same ID and value: safe to run twice",
+   "cmd": ["python3", "scripts/tool_template.py", "--store", "checks/fixtures/store.csv", "--id", "A1", "--value", "100"],
+   "expect": {"action": "already there"}},
+  {"name": "same ID, different value: blocked with evidence",
+   "cmd": ["python3", "scripts/tool_template.py", "--store", "checks/fixtures/store.csv", "--id", "A1", "--value", "999"],
+   "expect": {"action": "blocked", "in_store": "100"}, "exit": 1},
+  {"name": "bad number: error carries the fix",
+   "cmd": ["python3", "scripts/tool_template.py", "--store", "checks/fixtures/store.csv", "--id", "Z9", "--value", "£12"],
+   "expect": {"action": "error"}, "exit": 1}
+]
